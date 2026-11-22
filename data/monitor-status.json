@@ -4,7 +4,7 @@
   "official": "ok",
   "x": "ok",
   "addedProjects": 3,
-  "addedCases": 5,
+  "addedCases": 6,
   "officialRecipes": 27,
   "xPosts": [
     "https://x.com/starryuox/status/2124205703665528882",
@@ -172,7 +172,7 @@
     }
   ],
   "githubLastSuccessfulAt": "2026-11-22T03:19:59.434413+00:00",
-  "officialLastSuccessfulAt": "2026-11-22T03:23:33.887088+00:00",
+  "officialLastSuccessfulAt": "2026-11-22T03:33:48.460951+00:00",
   "xLastSuccessfulAt": "2026-11-22T03:23:10.576Z",
   "xQueryStatus": {
     "TypeSafe Jev": "ok",
@@ -181,7 +181,7 @@
   },
   "githubSearchNote": "四组实时API成功；从2026-11-19重叠至少48小时，每组首30项抽样，精读8个新社区候选。",
   "officialRepositoryCount": 12,
-  "officialNote": "27篇官方配方索引、三篇具体demo和12公开仓成功回读；示例SHA未变，无新增或实质修改的配方。",
+  "officialNote": "27篇官方配方索引、三篇具体demo和12公开仓成功回读；示例SHA未变，无新增或实质修改的配方。 补收此前未收录的官方smart-home演示说明，源码尚未公开。",
   "recovery": {
     "checkedAt": "2026-11-22T03:29:41.289135+00:00",
     "status": "previous-content-release-verified-no-backlog-existing-policy-gap",
@@ -253,7 +253,7 @@
     "websiteSync": "pending",
     "websiteDeploy": "pending",
     "backlog": {
-      "cases": 5,
+      "cases": 6,
       "projects": 3,
       "recipes": 0
     },
@@ -261,7 +261,7 @@
     "releaseRecordPath": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/release-verification.json"
   },
   "pendingCandidates": {
-    "cases": 5,
+    "cases": 6,
     "projects": 3,
     "recipes": 0
   },
@@ -444,12 +444,12 @@
   "currentRun": {
     "checkedAt": "2026-11-22T03:29:41.289135+00:00",
     "status": "reviewed-pending-publication",
-    "addedCases": 5,
+    "addedCases": 6,
     "addedProjects": 3,
     "addedRecipes": 0,
     "updatedCases": 0,
     "updatedRecipes": 0,
-    "pendingTotalCases": 5,
+    "pendingTotalCases": 6,
     "pendingTotalProjects": 3,
     "pendingTotalRecipes": 0,
     "sourceCompletion": "all-three-succeeded-history-partial",
@@ -509,7 +509,8 @@
       "earshot-glasses-voice-action-choice",
       "focuslock-typed-window-judgment",
       "account-state-check-agent-db-verdict",
-      "newjev-done-noul-recheck"
+      "newjev-done-noul-recheck",
+      "official-smart-home-speculative-fanout"
     ],
     "projectIds": [
       "spscream-orca-fairway",

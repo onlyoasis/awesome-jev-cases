@@ -5,7 +5,7 @@
 独立社区维护的 Jev 使用案例与 GitHub 项目目录。每条案例说明输入、Jev 的判断、后续动作和证据边界；项目链接指向原作者仓库。本站与 TypeSafe AI 无隶属或背书关系。
 
 <!-- catalog:summary:start -->
-**332 条使用案例 · 343 个项目条目 · 27 篇官方 cookbook**
+**333 条使用案例 · 343 个项目条目 · 27 篇官方 cookbook**
 <!-- catalog:summary:end -->
 
 [网站案例库](https://typesafe-jev.com/use-cases/) · [网站项目页](https://typesafe-jev.com/projects/) · [官方 cookbook](https://docs.typesafe.ai/cookbooks.md) · [详细目录](CATALOG.md)
@@ -349,6 +349,7 @@
 | [用类型化窗口判断驱动专注遮罩](https://github.com/kiranpratyush/focuslock) | **专注时段的窗口分类**<br>当前程序、窗口标题、可选域名与路径、专注任务和会话说明。 | **判断：**启用Jev判断器时，用Choice区分工作、学习、任务相关、娱乐和音乐等有限类别，并返回概率。<br>**动作：**代码汇总类别概率决定允许、遮盖或音乐宽限。严格站点对不确定结果更保守；模型标记的桌面应用只覆盖，进程关闭由另行配置的规则控制。 | 公开源码<br>Jev可选，普通站点的异常回退与严格站点不同；全设备lockdown是另一层。许可未确认，仅列源码案例。未安装、修改DNS/系统策略或复现专注效果。<br>[GitHub](https://github.com/kiranpratyush/focuslock) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/judge/jev.go) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/judge/verdict.go) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/classify/classify.go) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/engine/engine.go) |
 | [浏览器Agent尝试操作，再由数据库判断测试是否通过](https://github.com/emoubarak/account-state-check) | **staging账号状态验收**<br>调用方配置的staging地址、账号角色、自然语言目标和数据库检查函数。 | **判断：**复用jev-ultrafast，让Jev从当前页面控件选择动作；done、blocked或预算结束只是Agent状态。<br>**动作：**程序保存决策时与结束后两次观察，再按命名的数据库/界面检查汇总布尔结果；配置expect_action时，零动作也不能通过。 | 公开源码<br>检查函数和账号生命周期由调用方实现，不能把源码检查当成隔离保证。LICENSE含MIT文本和staging用途提示，许可分类未确认；未启动浏览器Agent、创建账号或访问数据库。<br>[GitHub](https://github.com/emoubarak/account-state-check) · [Source](https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/agent.py) · [Source](https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/checks.py) · [Source](https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/session.py) |
 | [把DONE视为待核声明，用状态和动作记录复问](https://github.com/Royarind/NewJev) | **浏览器与桌面完成复核**<br>用户目标、DOM或Windows控件快照，以及已执行动作的记录。 | **判断：**Jev分别选择操作和目标；启用完成复核时，再用Noul判断当前状态与动作历史是否满足目标。<br>**动作：**宿主执行操作并继续观察；DONE可被未完成控件或Noul拒绝，复核不可用或拒绝次数耗尽时返回unverified。 | 公开源码<br>完成复核可关闭，低置信度并非一律阻止执行；同族模型复问不是独立正确性证明。规划、文本与可选视觉可能使用其他模型。许可未确认，未执行账号操作、发信或删除。<br>[GitHub](https://github.com/Royarind/NewJev) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/jev/client.py) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/loop.py) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/verifier.py) |
+| [官方家居演示：先判断各分支，再采用相关答案](https://docs.typesafe.ai/demos/smart-home.md) | **官方智能家居演示**<br>用户的自然语言家居指令或一般问题。 | **判断：**一次Jev请求预先判断请求类别、目标范围、设备类别与动作等；Noul另判是否含多个动作。<br>**动作：**官方说明中的演示程序只采用匹配分支的答案；复合指令交LLM拆分后逐条交Jev，闲聊或一般问题交生成模型回答。 | 仅作者原帖<br>核读官方说明，源码仍待公开，视频链接未播放；仅作官方演示描述。未连接家居设备、复现交互或验证延迟费用，不能据此证明实物控制。<br>[Official demo](https://docs.typesafe.ai/demos/smart-home.md) · [Official video](https://player.vimeo.com/video/1230923853) |
 <!-- catalog:cases:end -->
 
 ## GitHub 项目库

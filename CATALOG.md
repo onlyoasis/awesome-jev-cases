@@ -2,7 +2,7 @@
 
 本目录由结构化数据生成。来源链接指向原作者；官方标签仅用于 TypeSafe 一手资料。
 
-## 深度使用案例 / Worked cases (332)
+## 深度使用案例 / Worked cases (333)
 
 ### jev-ultrafast
 
@@ -2991,6 +2991,15 @@
 - 后续动作：宿主执行操作并继续观察；DONE可被未完成控件或Noul拒绝，复核不可用或拒绝次数耗尽时返回unverified。
 - 核验边界：完成复核可关闭，低置信度并非一律阻止执行；同族模型复问不是独立正确性证明。规划、文本与可选视觉可能使用其他模型。许可未确认，未执行账号操作、发信或删除。
 - 来源：[GitHub](https://github.com/Royarind/NewJev) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/jev/client.py) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/loop.py) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/verifier.py)
+
+### 官方家居演示：先判断各分支，再采用相关答案
+
+- 作者：TypeSafe AI
+- 输入：用户的自然语言家居指令或一般问题。
+- Jev 判断：一次Jev请求预先判断请求类别、目标范围、设备类别与动作等；Noul另判是否含多个动作。
+- 后续动作：官方说明中的演示程序只采用匹配分支的答案；复合指令交LLM拆分后逐条交Jev，闲聊或一般问题交生成模型回答。
+- 核验边界：核读官方说明，源码仍待公开，视频链接未播放；仅作官方演示描述。未连接家居设备、复现交互或验证延迟费用，不能据此证明实物控制。
+- 来源：[Official demo](https://docs.typesafe.ai/demos/smart-home.md) · [Official video](https://player.vimeo.com/video/1230923853)
 
 ## 开源项目 / Open-source projects (343)
 

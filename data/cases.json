@@ -14826,5 +14826,45 @@
         "url": "https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/verifier.py"
       }
     ]
+  },
+  {
+    "id": "official-smart-home-speculative-fanout",
+    "name": "TypeSafe smart home demo",
+    "author": "TypeSafe AI",
+    "evidence": "post",
+    "title": {
+      "zh": "官方家居演示：先判断各分支，再采用相关答案",
+      "en": "An official home-control demo evaluates branches before using relevant answers"
+    },
+    "area": {
+      "zh": "官方智能家居演示",
+      "en": "Official smart-home demo"
+    },
+    "input": {
+      "zh": "用户的自然语言家居指令或一般问题。",
+      "en": "A natural-language home-control command or general question."
+    },
+    "decision": {
+      "zh": "一次Jev请求预先判断请求类别、目标范围、设备类别与动作等；Noul另判是否含多个动作。",
+      "en": "One Jev request speculatively evaluates request category, target scope, device type, action, and other branches; Noul also checks for multiple actions."
+    },
+    "action": {
+      "zh": "官方说明中的演示程序只采用匹配分支的答案；复合指令交LLM拆分后逐条交Jev，闲聊或一般问题交生成模型回答。",
+      "en": "The documented demo uses answers only for the matching branch. An LLM splits compound commands for separate Jev evaluation, while conversation and general questions go to a generative model."
+    },
+    "boundary": {
+      "zh": "核读官方说明，源码仍待公开，视频链接未播放；仅作官方演示描述。未连接家居设备、复现交互或验证延迟费用，不能据此证明实物控制。",
+      "en": "The official explanation was inspected; source code remains unpublished and the linked video was not played. This records the documented demo only. Devices, interactions, latency, and costs were not tested, and physical control is not established."
+    },
+    "sources": [
+      {
+        "label": "Official demo",
+        "url": "https://docs.typesafe.ai/demos/smart-home.md"
+      },
+      {
+        "label": "Official video",
+        "url": "https://player.vimeo.com/video/1230923853"
+      }
+    ]
   }
 ]
