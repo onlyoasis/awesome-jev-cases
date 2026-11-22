@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-22T03:55:04.505343+00:00",
+  "checkedAt": "2026-11-22T04:02:42.394944+00:00",
   "github": "ok",
   "official": "ok",
   "x": "ok",
@@ -248,7 +248,7 @@
     "host": "darwin"
   },
   "publication": {
-    "status": "published-with-health-policy-gap",
+    "status": "published-and-verified",
     "catalogPush": "verified",
     "websiteSync": "verified",
     "websiteDeploy": "verified",
@@ -318,8 +318,9 @@
       "configurationUnchanged": true,
       "externalBrowserTemporaryFiles": "verified-same-entry-storage-probe"
     },
-    "healthStatus": "partial-policy-conflict",
-    "fullChainSuccess": false
+    "healthStatus": "verified",
+    "fullChainSuccess": true,
+    "acceptancePolicy": "UA-090-confirmed-UA-175"
   },
   "pendingCandidates": {
     "cases": 0,
@@ -493,26 +494,28 @@
     "fullChainSuccess": false
   },
   "productionHealth": {
-    "status": "partial-policy-conflict",
+    "status": "verified",
     "start": "verified-config-and-routes",
     "startRecord": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/health-start.json",
-    "end": "partial-policy-conflict",
-    "analyticsPolicy": "UA-090默认测量与心跳默认关闭冲突，沿用待决UA-175；本轮不重复入队",
-    "heartbeatAnalyticsDefaultOff": "failed-conflicting-prior-authorization",
+    "end": "verified",
+    "analyticsPolicy": "UA-175用户确认沿用UA-090；默认测量、地区Cookie同意、退出与GPC已核",
+    "heartbeatAnalyticsDefaultOff": "superseded-by-UA-175",
     "realEuropeanTrafficVerified": false,
-    "userAction": "UA-175",
+    "userAction": null,
     "endRecord": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/health-end.json",
-    "browser": "verified-UA-090-policy",
+    "browser": "verified",
     "browserRecord": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/browser-verification.json",
     "ordinaryChromeRecord": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/ordinary-chrome-end.json",
     "formalPagesVerified": 44,
-    "repairNeeded": null,
-    "repairDecision": "pending-UA-175",
-    "verificationTarget": "current-production"
+    "repairNeeded": false,
+    "repairDecision": "resolved-UA-175",
+    "verificationTarget": "current-production",
+    "acceptancePolicy": "UA-090-default-measurement",
+    "queueClosure": "pending-other-session-edits"
   },
   "currentRun": {
     "checkedAt": "2026-11-22T03:29:41.289135+00:00",
-    "status": "published-with-health-policy-gap",
+    "status": "published-and-verified",
     "addedCases": 6,
     "addedProjects": 3,
     "addedRecipes": 0,
@@ -522,13 +525,14 @@
     "pendingTotalProjects": 0,
     "pendingTotalRecipes": 0,
     "sourceCompletion": "all-three-succeeded-history-partial",
-    "userAction": "UA-175",
+    "userAction": null,
     "completedAt": "2026-11-22T03:55:04.505343+00:00",
     "commit": "9847a3452c6ea18c7655dd1db1e5c754a9651bfd",
     "websiteCommit": "26c8a35fd2daf05a082cddfe00f17cad72cdd23f",
     "push": "verified",
     "deployment": "verified",
-    "browser": "verified-UA-090-policy"
+    "browser": "verified",
+    "policyResolutionId": "UA-175"
   },
   "previousBlockedPublication": {
     "status": "blocked-storage-preflight",
@@ -785,12 +789,12 @@
       "projects": 0,
       "recipes": 0
     },
-    "reviewPath": "/Volumes/ExternalProjects/DevCaches/awesome-jev-cases/20261120/review.md",
-    "releaseRecordPath": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261120/release-verification.json",
+    "reviewPath": "/Volumes/ExternalProjects/DevCaches/awesome-jev-cases/20261122/review.md",
+    "releaseRecordPath": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/release-verification.json",
     "websiteSourcePush": "verified",
-    "catalogContentSha": "12ea5ad77b3a9372f991c8b3be78b4e467a2ffab",
-    "websiteSha": "ad71c7f6ab4f6a621b8bea393338fe2f8782b72d",
-    "cloudflareVersion": "0eb88f45-4a8e-488a-bb1e-8b598c412008",
+    "catalogContentSha": "9847a3452c6ea18c7655dd1db1e5c754a9651bfd",
+    "websiteSha": "26c8a35fd2daf05a082cddfe00f17cad72cdd23f",
+    "cloudflareVersion": "b6b4679d-c36a-4e76-a1ef-92317a6f1e16",
     "trafficPercent": 100,
     "formalPagesVerified": 44,
     "corePagesByteVerified": 6,
@@ -801,8 +805,8 @@
       "adsEnabled": true,
       "monetagZoneId": "11855929"
     },
-    "deployedArtifact": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261120/deployed-artifact",
-    "publishedAt": "2026-11-20T03:42:32.424Z",
+    "deployedArtifact": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/deployed-artifact",
+    "publishedAt": "2026-11-22T03:52:55.191Z",
     "remainingBacklog": {
       "cases": 0,
       "projects": 0,
@@ -826,7 +830,7 @@
         {
           "name": "links",
           "errors": 0,
-          "warnings": 47
+          "warnings": 57
         },
         {
           "name": "head",
@@ -839,12 +843,16 @@
           "warnings": 15
         }
       ],
-      "warnings": 63,
+      "warnings": 73,
       "lighthouseAssertions": 15,
       "lighthouseFailures": 0,
-      "reportPath": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261120/site-kit-cache",
-      "configurationUnchanged": true
-    }
+      "reportPath": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/site-kit-cache",
+      "configurationUnchanged": true,
+      "externalBrowserTemporaryFiles": "verified-same-entry-storage-probe"
+    },
+    "healthStatus": "verified",
+    "fullChainSuccess": true,
+    "acceptancePolicy": "UA-090-confirmed-UA-175"
   },
   "previousDailyReview": {
     "checkedAt": "2026-11-21T03:34:27.435693+00:00",
@@ -887,22 +895,11 @@
     "catalogPush": "verified",
     "websitePush": "verified",
     "websiteDeployment": "verified",
-    "productionHealth": "partial-policy-conflict",
-    "registry": "see-release-receipt"
+    "productionHealth": "verified",
+    "registry": "see-release-receipt",
+    "automationPrompt": "verified-UA-175"
   },
-  "failureReport": [
-    {
-      "step": "GA4 default-off acceptance",
-      "status": "unresolved",
-      "attempts": 1,
-      "reason": "本轮心跳要求统计默认关闭，但UA-090与项目规则要求默认测量；等待澄清，未修改统计策略。",
-      "lastSuccessfulLayer": "website deployment and readback",
-      "websiteSha": "26c8a35fd2daf05a082cddfe00f17cad72cdd23f",
-      "cloudflareVersion": "b6b4679d-c36a-4e76-a1ef-92317a6f1e16",
-      "userAction": "UA-175",
-      "requiresLogin": false
-    }
-  ],
+  "failureReport": [],
   "previousFailureReport": [
     {
       "step": "GA4 default-off acceptance",
@@ -915,5 +912,39 @@
       "userAction": "UA-175",
       "requiresLogin": false
     }
-  ]
+  ],
+  "resolvedFailureReport": [
+    {
+      "step": "GA4 default-off acceptance",
+      "status": "resolved-by-UA-175-policy-confirmation",
+      "attempts": 1,
+      "reason": "本轮心跳要求统计默认关闭，但UA-090与项目规则要求默认测量；等待澄清，未修改统计策略。",
+      "lastSuccessfulLayer": "website deployment and readback",
+      "websiteSha": "26c8a35fd2daf05a082cddfe00f17cad72cdd23f",
+      "cloudflareVersion": "b6b4679d-c36a-4e76-a1ef-92317a6f1e16",
+      "userAction": "UA-175",
+      "requiresLogin": false,
+      "resolvedAt": "2026-11-22T04:02:42.394944+00:00"
+    }
+  ],
+  "policyResolution": {
+    "checkedAt": "2026-11-22T04:02:42.394944+00:00",
+    "id": "UA-175",
+    "status": "technical-action-complete",
+    "authority": "/Users/lzc/Projects/project-registry/docs/user-actions/UA-175.md",
+    "authoritySnapshot": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/UA-175-approved-handoff.md",
+    "approvedPolicy": "UA-090-default-measurement",
+    "automationPrompt": "updated-and-file-read-back",
+    "automationId": "jev",
+    "changedClauses": 2,
+    "scheduleUnchanged": true,
+    "targetThreadUnchanged": true,
+    "activeStateUnchanged": true,
+    "jev2UnchangedPaused": true,
+    "productionCodeChanged": false,
+    "websiteRedeployedForPolicy": false,
+    "queueClosure": "pending-other-session-edits",
+    "queueCompletionHandoff": "/Volumes/ExternalProjects/DevCaches/typesafe-jev/20261122/UA-175-completion-handoff.md",
+    "requiresUserAction": false
+  }
 }
