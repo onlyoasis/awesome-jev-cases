@@ -5438,5 +5438,53 @@
     "lastVerified": "2026-11-21",
     "status": "verified",
     "stars": 1
+  },
+  {
+    "id": "spscream-orca-fairway",
+    "name": "spscream/orca-fairway",
+    "url": "https://github.com/spscream/orca-fairway",
+    "category": "agent",
+    "relationship": "community",
+    "license": "MIT",
+    "summary": {
+      "zh": "为Orca选择有限Agent/模型/强度配置的社区插件，默认shadow并单独确认调度。",
+      "en": "A community Orca plugin selecting bounded agent/model/effort profiles, with shadow defaults and separate explicit dispatch."
+    },
+    "sourceUrl": "https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/jev.ts",
+    "lastVerified": "2026-11-22",
+    "status": "verified",
+    "stars": 0
+  },
+  {
+    "id": "jarekbird-earshot",
+    "name": "jarekbird/earshot",
+    "url": "https://github.com/jarekbird/earshot",
+    "category": "tool",
+    "relationship": "community",
+    "license": "MIT",
+    "summary": {
+      "zh": "面向Even G2眼镜的早期语音应用框架，含OpenRouter Jev动作导航和不确定时澄清。",
+      "en": "An early voice-app framework for Even G2 glasses, including OpenRouter Jev action navigation and uncertainty clarification."
+    },
+    "sourceUrl": "https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/openrouter/openrouter.ts",
+    "lastVerified": "2026-11-22",
+    "status": "verified",
+    "stars": 0
+  },
+  {
+    "id": "fajarnuha-klassify",
+    "name": "fajarnuha/klassify",
+    "url": "https://github.com/fajarnuha/klassify",
+    "category": "sdk",
+    "relationship": "community",
+    "license": "Apache-2.0",
+    "summary": {
+      "zh": "社区Kotlin Multiplatform类型化决策SDK，含直接TypeSafe Jev客户端及其他供应商实现。",
+      "en": "A community Kotlin Multiplatform SDK for typed decisions, with a direct TypeSafe Jev client and other provider implementations."
+    },
+    "sourceUrl": "https://github.com/fajarnuha/klassify/blob/f40f26d168954d15a04df515502d8b69365a1de2/klassify-sdk/src/commonMain/kotlin/com/fajarnuha/klassify/TypeSafeClient.kt",
+    "lastVerified": "2026-11-22",
+    "status": "verified",
+    "stars": 0
   }
 ]

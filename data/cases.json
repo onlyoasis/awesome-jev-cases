@@ -14578,5 +14578,253 @@
         "url": "https://github.com/johnrodermund/payments-standards-rag/blob/bbe6b5f43bcd095fd69714bcc4b69265b8516856/src/payments_rag/evals/gate.py"
       }
     ]
+  },
+  {
+    "id": "orca-fairway-shadow-profile-selection",
+    "name": "orca-fairway",
+    "author": "spscream",
+    "evidence": "code",
+    "title": {
+      "zh": "先选择允许的 Agent 路线，再由用户单独启动",
+      "en": "Select an allowed agent profile before a separate explicit launch"
+    },
+    "area": {
+      "zh": "Agent 路由与显式调度",
+      "en": "Agent routing and explicit dispatch"
+    },
+    "input": {
+      "zh": "用户填写的任务描述和允许的 Agent、模型、推理强度配置卡；不自动收集项目文件。",
+      "en": "A user-entered task description and allowed agent, model, and effort profile cards, without automatically collecting project files."
+    },
+    "decision": {
+      "zh": "OpenRouter 上的 Jev 用一道 Choice 选择配置卡；代码校验候选和概率，置信度至少0.6才采用，否则保留回退路线。",
+      "en": "Jev through OpenRouter selects one profile with Choice. Code validates candidates and probabilities and accepts the choice at confidence 0.6 or above, otherwise retaining a fallback."
+    },
+    "action": {
+      "zh": "结果先保存为 shadow 计划。用户另行启动时，代码重核配置、工作区、期限和路线可用性，再请求 Orca 调度；结果未知不会自动重试。",
+      "en": "The result is saved as a shadow plan. A separate launch rechecks configuration, workspace, expiry, and profile availability before asking Orca to dispatch; an unknown outcome is not automatically retried."
+    },
+    "boundary": {
+      "zh": "默认关闭付费判断和执行。submitted仅表示调度回执，不等于Agent任务完成；本站未安装插件、支付调用或验证完整权限边界。",
+      "en": "Paid decisions and execution are disabled by default. submitted denotes a dispatch receipt rather than a completed agent task. The plugin, paid calls, and complete permission boundary were not independently tested."
+    },
+    "sources": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/spscream/orca-fairway"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/jev.ts"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/engine.ts"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/bridge.ts"
+      }
+    ]
+  },
+  {
+    "id": "earshot-glasses-voice-action-choice",
+    "name": "earshot",
+    "author": "jarekbird",
+    "evidence": "code",
+    "title": {
+      "zh": "用有限动作菜单把眼镜语音映射到应用操作",
+      "en": "Map smart-glasses speech to a bounded menu of app actions"
+    },
+    "area": {
+      "zh": "智能眼镜语音导航",
+      "en": "Voice navigation for smart glasses"
+    },
+    "input": {
+      "zh": "语音转写文字、屏幕说明和应用生成的动作与目标菜单。",
+      "en": "Transcribed speech, a screen description, and an app-generated menu of actions and targets."
+    },
+    "decision": {
+      "zh": "Jev Choice 返回菜单项概率；最高项至少0.7时采用，不确定时最多列出三项候选，也可返回转交或无匹配。",
+      "en": "Jev Choice returns menu probabilities. A top probability of at least 0.7 selects an item; uncertainty offers up to three candidates, with pass and no-match outcomes also supported."
+    },
+    "action": {
+      "zh": "眼镜界面执行选中动作或展示澄清列表；动作运行前重新检查阻止条件和目标是否仍存在，并按动作风险要求确认。",
+      "en": "The glasses shell runs the selected action or presents a clarification list. Execution rechecks blocking conditions and target existence and applies the action’s confirmation policy."
+    },
+    "boundary": {
+      "zh": "早期社区框架，通过OpenRouter接入Jev，转写和压缩使用其他模型。未连接实体眼镜、运行付费服务或复现作者样本；菜单隐私标记不是完整隐私审计。",
+      "en": "An early community framework using Jev through OpenRouter, with other models for transcription and compaction. Physical glasses, paid services, and the author’s samples were not tested; menu privacy flags are not a complete privacy audit."
+    },
+    "sources": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/jarekbird/earshot"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/navigator.ts"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/openrouter/openrouter.ts"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/glasses/shell.ts"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/action.ts"
+      }
+    ]
+  },
+  {
+    "id": "focuslock-typed-window-judgment",
+    "name": "focuslock",
+    "author": "kiranpratyush",
+    "evidence": "code",
+    "title": {
+      "zh": "用类型化窗口判断驱动专注遮罩",
+      "en": "Drive a focus overlay from typed window judgments"
+    },
+    "area": {
+      "zh": "专注时段的窗口分类",
+      "en": "Window classification during focus sessions"
+    },
+    "input": {
+      "zh": "当前程序、窗口标题、可选域名与路径、专注任务和会话说明。",
+      "en": "The current app, window title, optional domain and path, focus task, and session notes."
+    },
+    "decision": {
+      "zh": "启用Jev判断器时，用Choice区分工作、学习、任务相关、娱乐和音乐等有限类别，并返回概率。",
+      "en": "When the Jev judge is enabled, Choice classifies work, learning, task relevance, entertainment, music, and other finite categories with probabilities."
+    },
+    "action": {
+      "zh": "代码汇总类别概率决定允许、遮盖或音乐宽限。严格站点对不确定结果更保守；模型标记的桌面应用只覆盖，进程关闭由另行配置的规则控制。",
+      "en": "Code combines probabilities to allow, cover, or grant a music grace period. Strict sites handle uncertainty more conservatively; model-flagged desktop apps are covered, while process termination follows separate configured rules."
+    },
+    "boundary": {
+      "zh": "Jev可选，普通站点的异常回退与严格站点不同；全设备lockdown是另一层。许可未确认，仅列源码案例。未安装、修改DNS/系统策略或复现专注效果。",
+      "en": "Jev is optional, and ordinary and strict sites have different failure fallbacks. Device-wide lockdown is a separate layer. No license was confirmed, so this is a source case only. Installation, DNS or system policies, and focus outcomes were not tested."
+    },
+    "sources": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/kiranpratyush/focuslock"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/judge/jev.go"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/judge/verdict.go"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/classify/classify.go"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/engine/engine.go"
+      }
+    ]
+  },
+  {
+    "id": "account-state-check-agent-db-verdict",
+    "name": "account-state-check",
+    "author": "emoubarak",
+    "evidence": "code",
+    "title": {
+      "zh": "浏览器Agent尝试操作，再由数据库判断测试是否通过",
+      "en": "Let a browser agent attempt the task, then use the database as the test verdict"
+    },
+    "area": {
+      "zh": "staging账号状态验收",
+      "en": "Staging account-state testing"
+    },
+    "input": {
+      "zh": "调用方配置的staging地址、账号角色、自然语言目标和数据库检查函数。",
+      "en": "A caller-configured staging URL, account persona, natural-language goal, and database verification callbacks."
+    },
+    "decision": {
+      "zh": "复用jev-ultrafast，让Jev从当前页面控件选择动作；done、blocked或预算结束只是Agent状态。",
+      "en": "The wrapper uses jev-ultrafast so Jev selects actions from current page controls; done, blocked, and budget exhaustion remain agent states."
+    },
+    "action": {
+      "zh": "程序保存决策时与结束后两次观察，再按命名的数据库/界面检查汇总布尔结果；配置expect_action时，零动作也不能通过。",
+      "en": "Code preserves observations at decision time and after the run, then combines named database and UI checks into boolean results. With expect_action enabled, zero actions cannot pass."
+    },
+    "boundary": {
+      "zh": "检查函数和账号生命周期由调用方实现，不能把源码检查当成隔离保证。LICENSE含MIT文本和staging用途提示，许可分类未确认；未启动浏览器Agent、创建账号或访问数据库。",
+      "en": "Verification callbacks and account lifecycle hooks are caller-defined, so source inspection does not prove isolation. LICENSE includes MIT text and a staging-use caution, with license classification unconfirmed. The agent, account creation, and database access were not run."
+    },
+    "sources": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/emoubarak/account-state-check"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/agent.py"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/checks.py"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/session.py"
+      }
+    ]
+  },
+  {
+    "id": "newjev-done-noul-recheck",
+    "name": "NewJev",
+    "author": "Royarind",
+    "evidence": "code",
+    "title": {
+      "zh": "把DONE视为待核声明，用状态和动作记录复问",
+      "en": "Treat DONE as a claim and recheck it against state and action history"
+    },
+    "area": {
+      "zh": "浏览器与桌面完成复核",
+      "en": "Browser and desktop completion checks"
+    },
+    "input": {
+      "zh": "用户目标、DOM或Windows控件快照，以及已执行动作的记录。",
+      "en": "A user goal, DOM or Windows control snapshots, and a record of executed actions."
+    },
+    "decision": {
+      "zh": "Jev分别选择操作和目标；启用完成复核时，再用Noul判断当前状态与动作历史是否满足目标。",
+      "en": "Jev selects an operation and target separately. When completion verification is enabled, Noul then judges whether current state and action history satisfy the goal."
+    },
+    "action": {
+      "zh": "宿主执行操作并继续观察；DONE可被未完成控件或Noul拒绝，复核不可用或拒绝次数耗尽时返回unverified。",
+      "en": "The host executes actions and observes again. Pending UI state or Noul can reject DONE; unavailable verification or exhausted rejections yields unverified."
+    },
+    "boundary": {
+      "zh": "完成复核可关闭，低置信度并非一律阻止执行；同族模型复问不是独立正确性证明。规划、文本与可选视觉可能使用其他模型。许可未确认，未执行账号操作、发信或删除。",
+      "en": "Completion verification can be disabled, and low confidence does not always block execution. Rechecking with the same model family is not independent ground truth. Planning, text, and optional vision may use other models. No license was confirmed; account actions, email, and deletion were not tested."
+    },
+    "sources": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Royarind/NewJev"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/jev/client.py"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/loop.py"
+      },
+      {
+        "label": "Source",
+        "url": "https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/verifier.py"
+      }
+    ]
   }
 ]

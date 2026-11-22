@@ -2,7 +2,7 @@
 
 本目录由结构化数据生成。来源链接指向原作者；官方标签仅用于 TypeSafe 一手资料。
 
-## 深度使用案例 / Worked cases (327)
+## 深度使用案例 / Worked cases (332)
 
 ### jev-ultrafast
 
@@ -2947,7 +2947,52 @@
 - 核验边界：Jev 是可选离线评审，默认不运行；作者称 LLM 评分只在本地运行，不能写成已接入 CI。许可未确认，本站未发送资料或复现分数。
 - 来源：[GitHub](https://github.com/johnrodermund/payments-standards-rag) · [Source](https://github.com/johnrodermund/payments-standards-rag/blob/bbe6b5f43bcd095fd69714bcc4b69265b8516856/src/payments_rag/evals/judge.py) · [Source](https://github.com/johnrodermund/payments-standards-rag/blob/bbe6b5f43bcd095fd69714bcc4b69265b8516856/src/payments_rag/evals/rag_eval.py) · [Source](https://github.com/johnrodermund/payments-standards-rag/blob/bbe6b5f43bcd095fd69714bcc4b69265b8516856/src/payments_rag/evals/gate.py)
 
-## 开源项目 / Open-source projects (340)
+### 先选择允许的 Agent 路线，再由用户单独启动
+
+- 作者：spscream
+- 输入：用户填写的任务描述和允许的 Agent、模型、推理强度配置卡；不自动收集项目文件。
+- Jev 判断：OpenRouter 上的 Jev 用一道 Choice 选择配置卡；代码校验候选和概率，置信度至少0.6才采用，否则保留回退路线。
+- 后续动作：结果先保存为 shadow 计划。用户另行启动时，代码重核配置、工作区、期限和路线可用性，再请求 Orca 调度；结果未知不会自动重试。
+- 核验边界：默认关闭付费判断和执行。submitted仅表示调度回执，不等于Agent任务完成；本站未安装插件、支付调用或验证完整权限边界。
+- 来源：[GitHub](https://github.com/spscream/orca-fairway) · [Source](https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/jev.ts) · [Source](https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/engine.ts) · [Source](https://github.com/spscream/orca-fairway/blob/e2250d45657ffdf85fb27910d78c7618a66bc335/src/core/bridge.ts)
+
+### 用有限动作菜单把眼镜语音映射到应用操作
+
+- 作者：jarekbird
+- 输入：语音转写文字、屏幕说明和应用生成的动作与目标菜单。
+- Jev 判断：Jev Choice 返回菜单项概率；最高项至少0.7时采用，不确定时最多列出三项候选，也可返回转交或无匹配。
+- 后续动作：眼镜界面执行选中动作或展示澄清列表；动作运行前重新检查阻止条件和目标是否仍存在，并按动作风险要求确认。
+- 核验边界：早期社区框架，通过OpenRouter接入Jev，转写和压缩使用其他模型。未连接实体眼镜、运行付费服务或复现作者样本；菜单隐私标记不是完整隐私审计。
+- 来源：[GitHub](https://github.com/jarekbird/earshot) · [Source](https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/navigator.ts) · [Source](https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/openrouter/openrouter.ts) · [Source](https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/glasses/shell.ts) · [Source](https://github.com/jarekbird/earshot/blob/229ec0e4b5eeed00d32664d19142e19acad602c0/src/action.ts)
+
+### 用类型化窗口判断驱动专注遮罩
+
+- 作者：kiranpratyush
+- 输入：当前程序、窗口标题、可选域名与路径、专注任务和会话说明。
+- Jev 判断：启用Jev判断器时，用Choice区分工作、学习、任务相关、娱乐和音乐等有限类别，并返回概率。
+- 后续动作：代码汇总类别概率决定允许、遮盖或音乐宽限。严格站点对不确定结果更保守；模型标记的桌面应用只覆盖，进程关闭由另行配置的规则控制。
+- 核验边界：Jev可选，普通站点的异常回退与严格站点不同；全设备lockdown是另一层。许可未确认，仅列源码案例。未安装、修改DNS/系统策略或复现专注效果。
+- 来源：[GitHub](https://github.com/kiranpratyush/focuslock) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/judge/jev.go) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/judge/verdict.go) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/classify/classify.go) · [Source](https://github.com/kiranpratyush/focuslock/blob/de93c10dc85c1833a3339dad4da21be3b6e7d5a7/internal/engine/engine.go)
+
+### 浏览器Agent尝试操作，再由数据库判断测试是否通过
+
+- 作者：emoubarak
+- 输入：调用方配置的staging地址、账号角色、自然语言目标和数据库检查函数。
+- Jev 判断：复用jev-ultrafast，让Jev从当前页面控件选择动作；done、blocked或预算结束只是Agent状态。
+- 后续动作：程序保存决策时与结束后两次观察，再按命名的数据库/界面检查汇总布尔结果；配置expect_action时，零动作也不能通过。
+- 核验边界：检查函数和账号生命周期由调用方实现，不能把源码检查当成隔离保证。LICENSE含MIT文本和staging用途提示，许可分类未确认；未启动浏览器Agent、创建账号或访问数据库。
+- 来源：[GitHub](https://github.com/emoubarak/account-state-check) · [Source](https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/agent.py) · [Source](https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/checks.py) · [Source](https://github.com/emoubarak/account-state-check/blob/252aed7382091414b827fd48f07212fb55a7c72a/account_state_check/session.py)
+
+### 把DONE视为待核声明，用状态和动作记录复问
+
+- 作者：Royarind
+- 输入：用户目标、DOM或Windows控件快照，以及已执行动作的记录。
+- Jev 判断：Jev分别选择操作和目标；启用完成复核时，再用Noul判断当前状态与动作历史是否满足目标。
+- 后续动作：宿主执行操作并继续观察；DONE可被未完成控件或Noul拒绝，复核不可用或拒绝次数耗尽时返回unverified。
+- 核验边界：完成复核可关闭，低置信度并非一律阻止执行；同族模型复问不是独立正确性证明。规划、文本与可选视觉可能使用其他模型。许可未确认，未执行账号操作、发信或删除。
+- 来源：[GitHub](https://github.com/Royarind/NewJev) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/jev/client.py) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/loop.py) · [Source](https://github.com/Royarind/NewJev/blob/d4474c68b8e14db45f6d4e249a24a656d3d3cdad/app/agent/verifier.py)
+
+## 开源项目 / Open-source projects (343)
 
 | 项目 | 关系 | 许可证 | ★ |
 | --- | --- | --- | ---: |
@@ -3291,6 +3336,9 @@
 | [smg1024/jev-router](https://github.com/smg1024/jev-router) | community | MIT | 0 |
 | [parker-brown-family/jevbrev](https://github.com/parker-brown-family/jevbrev) | community | MIT OR Apache-2.0 | 0 |
 | [light-cheng/Light-Decision-MCP](https://github.com/light-cheng/Light-Decision-MCP) | community | MIT | 1 |
+| [spscream/orca-fairway](https://github.com/spscream/orca-fairway) | community | MIT | 0 |
+| [jarekbird/earshot](https://github.com/jarekbird/earshot) | community | MIT | 0 |
+| [fajarnuha/klassify](https://github.com/fajarnuha/klassify) | community | Apache-2.0 | 0 |
 
 ## 官方 cookbook / Official recipes (27)
 
